@@ -1,0 +1,780 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;height:780px;background:var(--color-background-tertiary);font-family:var(--font-sans);font-size:13px;overflow:hidden}
+.sidebar{width:210px;min-width:210px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column}
+.s-head{padding:16px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-ic{width:30px;height:30px;border-radius:7px;background:#185FA5;display:flex;align-items:center;justify-content:center}
+.logo-ic svg{width:16px;height:16px;fill:#fff}
+.logo-t{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.logo-s{font-size:10px;color:var(--color-text-secondary)}
+.s-nav{flex:1;padding:10px 6px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
+.sec-lbl{font-size:10px;color:var(--color-text-tertiary);padding:8px 8px 3px;letter-spacing:.07em;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;cursor:pointer;color:var(--color-text-secondary);border:none;background:none;width:100%;text-align:left;transition:background .12s}
+.ni:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.ni.on{background:#E6F1FB;color:#185FA5;font-weight:500}
+.ni svg{width:14px;height:14px;flex-shrink:0}
+.nbadge{margin-left:auto;font-size:10px;background:#E24B4A;color:#fff;border-radius:10px;padding:1px 5px;font-weight:500}
+.s-foot{border-top:0.5px solid var(--color-border-tertiary);padding:12px 10px}
+.u-row{display:flex;align-items:center;gap:8px}
+.av{width:28px;height:28px;border-radius:50%;background:#B5D4F4;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#0C447C;flex-shrink:0}
+.u-name{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.u-role{font-size:10px;color:var(--color-text-secondary)}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:50px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
+.tb-title{font-size:14px;font-weight:500;color:var(--color-text-primary);flex:1}
+.tb-live{font-size:10px;padding:3px 8px;border-radius:20px;background:#EAF3DE;color:#3B6D11;font-weight:500}
+.tb-alert-badge{font-size:10px;padding:3px 8px;border-radius:20px;background:#FCEBEB;color:#A32D2D;font-weight:500;display:none}
+.tb-time{font-size:11px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.content{flex:1;overflow-y:auto;padding:16px 20px}
+.panel{display:none}
+.panel.on{display:block}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.mc{background:var(--color-background-secondary);border-radius:8px;padding:12px 14px}
+.mc-lbl{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px}
+.mc-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.mc-sub{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:14px 16px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-t{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.pill{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500}
+.p-ok{background:#EAF3DE;color:#3B6D11}
+.p-warn{background:#FAEEDA;color:#854F0B}
+.p-alert{background:#FCEBEB;color:#A32D2D}
+.p-off{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.d-ok{background:#639922}.d-warn{background:#BA7517}.d-alert{background:#E24B4A}.d-off{background:#B4B2A9}
+.rm-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);cursor:pointer;margin-bottom:6px;transition:border-color .12s}
+.rm-row:hover{border-color:var(--color-border-secondary)}
+.rm-row.sel{border-color:#378ADD;background:#E6F1FB}
+.rm-name{flex:1;font-weight:500;color:var(--color-text-primary)}
+.rm-t{font-size:10px;color:var(--color-text-secondary)}
+.rm-db{font-size:12px;font-weight:500;min-width:40px;text-align:right}
+.db-ok{color:#3B6D11}.db-warn{color:#854F0B}.db-alert{color:#A32D2D}
+.meter-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0}
+.arc-svg{width:170px;height:95px}
+.db-big{font-size:26px;font-weight:500;color:var(--color-text-primary);text-align:center}
+.db-lbl{font-size:10px;color:var(--color-text-secondary);text-align:center}
+.status-row{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.chart-wrap{position:relative;width:100%;height:160px}
+.al-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:8px;border:0.5px solid var(--color-border-tertiary);margin-bottom:6px}
+.al-item.hi{border-left:3px solid #E24B4A;border-radius:0}
+.al-item.md{border-left:3px solid #BA7517;border-radius:0}
+.al-item.res{opacity:.65}
+.al-ic{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.al-t{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.al-d{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.al-tm{font-size:10px;color:var(--color-text-tertiary);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{text-align:left;padding:8px 10px;color:var(--color-text-secondary);font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px}
+.tbl td{padding:8px 10px;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.btn{padding:5px 12px;border-radius:7px;font-size:11px;font-weight:500;border:0.5px solid var(--color-border-secondary);background:none;cursor:pointer;color:var(--color-text-secondary);transition:background .12s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn.pri{background:#185FA5;color:#fff;border-color:#185FA5}
+.btn.pri:hover{background:#0C447C}
+.btn.danger{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
+.btn.danger:hover{background:#F7C1C1}
+.btn.sm{padding:3px 8px;font-size:10px}
+.tr-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tr-lbl{font-size:11px;color:var(--color-text-secondary);min-width:72px}
+.tr-val{font-size:11px;font-weight:500;min-width:36px;text-align:right;color:var(--color-text-primary)}
+input[type=range]{flex:1}
+.frow{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.flbl{font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.finp{width:100%;padding:7px 10px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px}
+.finp:focus{outline:none;border-color:#378ADD}
+select.finp{appearance:auto}
+.modal-bg{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.35);z-index:100;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--color-background-primary);border-radius:12px;border:0.5px solid var(--color-border-tertiary);width:340px;max-width:90%;padding:0;overflow:hidden}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.modal-t{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:16px;line-height:1;padding:2px 6px}
+.modal-body{padding:16px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary)}
+.toast{position:absolute;bottom:16px;right:16px;background:#185FA5;color:#fff;font-size:12px;padding:8px 14px;border-radius:8px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.wrap-rel{position:relative}
+.filter-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.notify-dot{width:6px;height:6px;background:#E24B4A;border-radius:50%;display:inline-block;margin-left:4px;vertical-align:middle}
+</style>
+
+<h2 class="sr-only">Silent Classroom Manager — fully interactive dashboard with working modals, forms, and controls.</h2>
+
+<div class="app wrap-rel" id="app">
+
+<nav class="sidebar">
+  <div class="s-head">
+    <div class="logo">
+      <div class="logo-ic"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 7.5 2 13c0 2.4.86 4.6 2.27 6.3L3 21l1.83-.91C6.3 21.3 8.06 22 10 22h2c5.5 0 10-4.5 10-10S17.5 3 12 3z"/></svg></div>
+      <div><div class="logo-t">Silent Classroom</div><div class="logo-s">Noise Manager</div></div>
+    </div>
+  </div>
+  <div class="s-nav">
+    <div class="sec-lbl">Monitor</div>
+    <button class="ni on" onclick="goPanel('dash',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+    </button>
+    <button class="ni" onclick="goPanel('rooms',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Classrooms
+    </button>
+    <button class="ni" onclick="goPanel('alerts',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Alerts<span class="nbadge" id="alert-badge">2</span>
+    </button>
+    <button class="ni" onclick="goPanel('reports',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>Reports
+    </button>
+    <div class="sec-lbl">Admin</div>
+    <button class="ni" onclick="goPanel('users',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Users
+    </button>
+    <button class="ni" onclick="goPanel('settings',this)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Settings
+    </button>
+  </div>
+  <div class="s-foot">
+    <div class="u-row">
+      <div class="av">AD</div>
+      <div><div class="u-name">Admin User</div><div class="u-role">Administrator</div></div>
+    </div>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <span class="tb-title" id="page-title">Dashboard</span>
+    <span class="tb-live" id="sys-live">● System Live</span>
+    <span class="tb-alert-badge" id="sys-alert-badge">● Alert Active</span>
+    <span class="tb-time" id="clock">--:--:--</span>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="panel on" id="panel-dash">
+      <div class="metrics-row">
+        <div class="mc"><div class="mc-lbl">Avg noise</div><div class="mc-val" id="avg-db-val">--</div><div class="mc-sub" id="avg-trend">Calculating...</div></div>
+        <div class="mc"><div class="mc-lbl">Active rooms</div><div class="mc-val" id="active-rooms">5/6</div><div class="mc-sub">1 offline</div></div>
+        <div class="mc"><div class="mc-lbl">Alerts today</div><div class="mc-val" id="alert-count-val" style="color:#A32D2D">2</div><div class="mc-sub" style="color:#A32D2D">2 unresolved</div></div>
+        <div class="mc"><div class="mc-lbl">Quiet rooms</div><div class="mc-val" id="quiet-count" style="color:#3B6D11">3</div><div class="mc-sub">Below threshold</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><span class="card-t" id="meter-room-label">Live monitor — Room 101</span><span class="pill" id="live-pill">...</span></div>
+          <div class="meter-wrap">
+            <svg class="arc-svg" viewBox="0 0 170 95">
+              <path d="M12,90 A73,73 0 0,1 158,90" stroke="#D3D1C7" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path id="arc-fill" d="M12,90 A73,73 0 0,1 158,90" stroke="#378ADD" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="229" stroke-dashoffset="114"/>
+              <line id="needle" x1="85" y1="90" x2="85" y2="28" stroke="#185FA5" stroke-width="2" stroke-linecap="round" transform="rotate(0,85,90)"/>
+              <circle cx="85" cy="90" r="4.5" fill="#185FA5"/>
+              <text x="12" y="105" font-size="9" fill="#888780">0</text>
+              <text x="80" y="16" font-size="9" fill="#888780" text-anchor="middle">50</text>
+              <text x="158" y="105" font-size="9" fill="#888780" text-anchor="end">100</text>
+            </svg>
+            <div class="db-big"><span id="live-db">--</span> dB</div>
+            <div class="db-lbl">Sound Pressure Level</div>
+            <div class="status-row"><span class="pill" id="noise-status-pill">...</span><span class="pill p-off" id="threshold-pill">Threshold: -- dB</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-t">Classroom status</span></div>
+          <div id="dash-room-list"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-hd"><span class="card-t">Noise trend — last 12 hours (Room 101)</span></div>
+        <div style="display:flex;gap:14px;margin-bottom:8px">
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#378ADD;display:inline-block"></span>Noise level</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#E24B4A;display:inline-block"></span>Threshold</span>
+        </div>
+        <div class="chart-wrap"><canvas id="trendChart" role="img" aria-label="Noise trend chart for Room 101">Noise levels over 12 hours with 70 dB threshold.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-t">Recent alerts</span><button class="btn sm" onclick="goPanel('alerts', document.querySelectorAll('.ni')[2])">View all</button></div>
+        <div id="dash-alerts"></div>
+      </div>
+    </div>
+
+    <!-- CLASSROOMS -->
+    <div class="panel" id="panel-rooms">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:var(--color-text-secondary);font-size:11px">Manage classrooms, teachers, thresholds</span>
+        <button class="btn pri" onclick="openModal('modal-addroom')">+ Add Classroom</button>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr>
+            <th>Room</th><th>Teacher</th><th style="text-align:center">Threshold</th><th style="text-align:center">Current dB</th><th style="text-align:center">Status</th><th style="text-align:right">Actions</th>
+          </tr></thead>
+          <tbody id="rooms-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="panel" id="panel-alerts">
+      <div class="filter-row">
+        <button class="btn sm on-filter" id="f-all" onclick="filterAlerts('all',this)" style="background:var(--color-background-secondary)">All</button>
+        <button class="btn sm" id="f-high" onclick="filterAlerts('high',this)">High</button>
+        <button class="btn sm" id="f-med" onclick="filterAlerts('med',this)">Medium</button>
+        <button class="btn sm" id="f-res" onclick="filterAlerts('resolved',this)">Resolved</button>
+        <button class="btn danger sm" style="margin-left:auto" onclick="clearResolved()">Clear resolved</button>
+      </div>
+      <div id="alerts-list"></div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="panel" id="panel-reports">
+      <div class="g2" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-hd"><span class="card-t">Weekly noise averages</span></div>
+          <div class="chart-wrap"><canvas id="weekChart" role="img" aria-label="Weekly noise averages per room">Weekly averages per classroom.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-t">Alert frequency this week</span></div>
+          <div class="chart-wrap"><canvas id="alertChart" role="img" aria-label="Alert counts per day">Alert counts per day this week.</canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="card-t">Export report</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn" onclick="toast('Daily PDF report generated and saved.')">Daily PDF</button>
+          <button class="btn" onclick="toast('Weekly PDF report generated and saved.')">Weekly PDF</button>
+          <button class="btn" onclick="toast('Monthly PDF report generated and saved.')">Monthly PDF</button>
+          <button class="btn" onclick="toast('CSV data exported successfully.')">Export CSV</button>
+        </div>
+        <div style="border-top:0.5px solid var(--color-border-tertiary);padding-top:12px">
+          <div class="card-hd" style="margin-bottom:8px"><span class="card-t">Date range filter</span></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <div class="frow" style="flex:1;margin:0"><label class="flbl">From</label><input type="date" class="finp" id="rep-from" value="2026-04-01"></div>
+            <div class="frow" style="flex:1;margin:0"><label class="flbl">To</label><input type="date" class="finp" id="rep-to" value="2026-05-03"></div>
+            <div class="frow" style="flex:1;margin:0"><label class="flbl">Room</label>
+              <select class="finp" id="rep-room"><option value="all">All rooms</option></select>
+            </div>
+            <button class="btn pri" style="margin-top:14px" onclick="filterReport()">Apply filter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="panel" id="panel-users">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <span style="color:var(--color-text-secondary);font-size:11px">Manage admin and teacher accounts</span>
+        <button class="btn pri" onclick="openModal('modal-adduser')">+ Add User</button>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr>
+            <th>Name</th><th>Email</th><th style="text-align:center">Role</th><th style="text-align:center">Room</th><th style="text-align:right">Actions</th>
+          </tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="panel" id="panel-settings">
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><span class="card-t">Noise thresholds per room</span></div>
+          <div id="threshold-controls"></div>
+          <button class="btn pri" style="margin-top:4px" onclick="saveThresholds()">Save thresholds</button>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span class="card-t">System settings</span></div>
+          <div class="frow"><label class="flbl">Monitoring interval</label>
+            <select class="finp" id="s-interval">
+              <option value="1">Every 1 second</option>
+              <option value="2" selected>Every 2 seconds</option>
+              <option value="5">Every 5 seconds</option>
+            </select>
+          </div>
+          <div class="frow"><label class="flbl">Alert mode</label>
+            <select class="finp" id="s-alertmode">
+              <option selected>Visual + Audio</option>
+              <option>Visual only</option>
+              <option>Audio only</option>
+            </select>
+          </div>
+          <div class="frow"><label class="flbl">Database host</label>
+            <input class="finp" id="s-dbhost" value="localhost:3306">
+          </div>
+          <div class="frow"><label class="flbl">Report schedule</label>
+            <select class="finp" id="s-schedule">
+              <option>Daily at midnight</option>
+              <option selected>Weekly on Monday</option>
+              <option>Monthly on 1st</option>
+            </select>
+          </div>
+          <button class="btn pri" onclick="saveSettings()">Save settings</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal-addroom" onclick="if(event.target===this)closeModal('modal-addroom')">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-t">Add New Classroom</span><button class="modal-close" onclick="closeModal('modal-addroom')">&#x2715;</button></div>
+    <div class="modal-body">
+      <div class="frow"><label class="flbl">Room name / number</label><input class="finp" id="new-room-name" placeholder="e.g. Room 302"></div>
+      <div class="frow"><label class="flbl">Assign teacher</label>
+        <select class="finp" id="new-room-teacher"></select>
+      </div>
+      <div class="frow"><label class="flbl">Noise threshold (dB)</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="range" min="40" max="100" value="70" step="1" id="new-room-thresh" oninput="document.getElementById('new-room-thresh-val').textContent=this.value+' dB'" style="flex:1">
+          <span id="new-room-thresh-val" style="font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:40px">70 dB</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('modal-addroom')">Cancel</button><button class="btn pri" onclick="addRoom()">Add Classroom</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-editroom" onclick="if(event.target===this)closeModal('modal-editroom')">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-t">Edit Classroom</span><button class="modal-close" onclick="closeModal('modal-editroom')">&#x2715;</button></div>
+    <div class="modal-body">
+      <div class="frow"><label class="flbl">Room name</label><input class="finp" id="edit-room-name"></div>
+      <div class="frow"><label class="flbl">Teacher</label><select class="finp" id="edit-room-teacher"></select></div>
+      <div class="frow"><label class="flbl">Noise threshold (dB)</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="range" min="40" max="100" step="1" id="edit-room-thresh" oninput="document.getElementById('edit-room-thresh-val').textContent=this.value+' dB'" style="flex:1">
+          <span id="edit-room-thresh-val" style="font-size:12px;font-weight:500;color:var(--color-text-primary);min-width:40px">70 dB</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger" onclick="deleteRoom()">Delete</button>
+      <button class="btn" onclick="closeModal('modal-editroom')">Cancel</button>
+      <button class="btn pri" onclick="saveEditRoom()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-adduser" onclick="if(event.target===this)closeModal('modal-adduser')">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-t">Add New User</span><button class="modal-close" onclick="closeModal('modal-adduser')">&#x2715;</button></div>
+    <div class="modal-body">
+      <div class="frow"><label class="flbl">Full name</label><input class="finp" id="new-user-name" placeholder="e.g. Dr. Ayesha Noor"></div>
+      <div class="frow"><label class="flbl">Email</label><input class="finp" id="new-user-email" placeholder="e.g. ayesha@school.edu"></div>
+      <div class="frow"><label class="flbl">Role</label>
+        <select class="finp" id="new-user-role">
+          <option value="Teacher">Teacher</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <div class="frow"><label class="flbl">Assign room</label>
+        <select class="finp" id="new-user-room"></select>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('modal-adduser')">Cancel</button><button class="btn pri" onclick="addUser()">Add User</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-edituser" onclick="if(event.target===this)closeModal('modal-edituser')">
+  <div class="modal">
+    <div class="modal-hd"><span class="modal-t">Edit User</span><button class="modal-close" onclick="closeModal('modal-edituser')">&#x2715;</button></div>
+    <div class="modal-body">
+      <div class="frow"><label class="flbl">Full name</label><input class="finp" id="edit-user-name"></div>
+      <div class="frow"><label class="flbl">Email</label><input class="finp" id="edit-user-email"></div>
+      <div class="frow"><label class="flbl">Role</label>
+        <select class="finp" id="edit-user-role"><option value="Teacher">Teacher</option><option value="Admin">Admin</option></select>
+      </div>
+      <div class="frow"><label class="flbl">Assigned room</label><select class="finp" id="edit-user-room"></select></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger" onclick="deleteUser()">Delete</button>
+      <button class="btn" onclick="closeModal('modal-edituser')">Cancel</button>
+      <button class="btn pri" onclick="saveEditUser()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast-msg"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var rooms=[
+  {id:1,name:'Room 101',teacher:'Ali Hassan',thresh:70,db:62,status:'warn',online:true},
+  {id:2,name:'Room 102',teacher:'Sara Khan',thresh:70,db:81,status:'alert',online:true},
+  {id:3,name:'Room 201',teacher:'Imran Butt',thresh:65,db:44,status:'ok',online:true},
+  {id:4,name:'Room 202',teacher:'Zara Siddiq',thresh:65,db:38,status:'ok',online:true},
+  {id:5,name:'Lab 01',teacher:'Asif Malik',thresh:70,db:68,status:'warn',online:true},
+  {id:6,name:'Room 301',teacher:'—',thresh:70,db:0,status:'off',online:false}
+];
+var users=[
+  {id:1,name:'Admin User',email:'admin@school.edu',role:'Admin',room:'All Rooms'},
+  {id:2,name:'Ali Hassan',email:'ali.hassan@school.edu',role:'Teacher',room:'Room 101'},
+  {id:3,name:'Sara Khan',email:'sara.khan@school.edu',role:'Teacher',room:'Room 102'},
+  {id:4,name:'Imran Butt',email:'imran.butt@school.edu',role:'Teacher',room:'Room 201'},
+  {id:5,name:'Zara Siddiq',email:'zara.siddiq@school.edu',role:'Teacher',room:'Room 202'},
+  {id:6,name:'Asif Malik',email:'asif.malik@school.edu',role:'Teacher',room:'Lab 01'}
+];
+var alertsList=[
+  {id:1,sev:'high',title:'High noise — Room 102',desc:'Noise reached 81 dB, threshold 70 dB. Teacher notified.',time:'2 min ago',resolved:false},
+  {id:2,sev:'med',title:'Warning — Lab 01 approaching limit (68 dB)',desc:'Within 2 dB of 70 dB threshold.',time:'11 min ago',resolved:false},
+  {id:3,sev:'high',title:'Room 101 breach — 74 dB at 09:15',desc:'Resolved after 3 minutes. Logged.',time:'43 min ago',resolved:true}
+];
+var editingRoomId=null,editingUserId=null;
+var liveDb=62,liveDir=1,liveTick=0;
+var nextRoomId=7,nextUserId=7;
+
+function getStatus(db,thresh,online){if(!online)return'off';if(db>=thresh)return'alert';if(db>=thresh-8)return'warn';return'ok';}
+function statusClass(s){return{ok:'p-ok',warn:'p-warn',alert:'p-alert',off:'p-off'}[s]||'p-off';}
+function statusLabel(s){return{ok:'OK',warn:'Warning',alert:'Alert',off:'Offline'}[s]||'Offline';}
+function dotClass(s){return{ok:'d-ok',warn:'d-warn',alert:'d-alert',off:'d-off'}[s]||'d-off';}
+function dbClass(s){return{ok:'db-ok',warn:'db-warn',alert:'db-alert'}[s]||'';}
+function initials(n){return n.split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2);}
+var avColors=[['#B5D4F4','#0C447C'],['#C0DD97','#27500A'],['#F4C0D1','#72243E'],['#FAC775','#633806'],['#9FE1CB','#085041'],['#AFA9EC','#3C3489']];
+function avColor(i){return avColors[i%avColors.length];}
+
+function goPanel(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.getElementById('panel-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  var titles={dash:'Dashboard',rooms:'Classroom Management',alerts:'Alert Center',reports:'Reports & Analytics',users:'User Management',settings:'Settings'};
+  document.getElementById('page-title').textContent=titles[id]||id;
+  if(id==='rooms')renderRooms();
+  if(id==='users')renderUsers();
+  if(id==='alerts')renderAlerts('all');
+  if(id==='settings')renderThresholds();
+  if(id==='reports')populateRepRooms();
+}
+
+function openModal(id){
+  if(id==='modal-addroom'){populateTeacherSelect('new-room-teacher');}
+  if(id==='modal-adduser'){populateRoomSelect('new-user-room',true);}
+  document.getElementById(id).classList.add('show');
+}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function toast(msg,dur){
+  var t=document.getElementById('toast-msg');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur||2400);
+}
+
+function populateTeacherSelect(selId){
+  var sel=document.getElementById(selId);sel.innerHTML='';
+  users.filter(u=>u.role==='Teacher').forEach(u=>{
+    var o=document.createElement('option');o.value=u.name;o.textContent=u.name;sel.appendChild(o);
+  });
+  var o=document.createElement('option');o.value='—';o.textContent='Unassigned';sel.appendChild(o);
+}
+function populateRoomSelect(selId,addNone){
+  var sel=document.getElementById(selId);sel.innerHTML='';
+  if(addNone){var o=document.createElement('option');o.value='—';o.textContent='No room';sel.appendChild(o);}
+  rooms.forEach(r=>{var o=document.createElement('option');o.value=r.name;o.textContent=r.name;sel.appendChild(o);});
+}
+function populateRepRooms(){
+  var sel=document.getElementById('rep-room');if(!sel)return;
+  sel.innerHTML='<option value="all">All rooms</option>';
+  rooms.forEach(r=>{var o=document.createElement('option');o.value=r.id;o.textContent=r.name;sel.appendChild(o);});
+}
+
+function addRoom(){
+  var name=document.getElementById('new-room-name').value.trim();
+  var teacher=document.getElementById('new-room-teacher').value;
+  var thresh=parseInt(document.getElementById('new-room-thresh').value);
+  if(!name){toast('Please enter a room name.');return;}
+  rooms.push({id:nextRoomId++,name:name,teacher:teacher,thresh:thresh,db:0,status:'ok',online:true});
+  closeModal('modal-addroom');
+  document.getElementById('new-room-name').value='';
+  renderRooms();renderDash();
+  toast('Classroom "'+name+'" added successfully.');
+}
+
+function openEditRoom(id){
+  var r=rooms.find(x=>x.id===id);if(!r)return;
+  editingRoomId=id;
+  document.getElementById('edit-room-name').value=r.name;
+  populateTeacherSelect('edit-room-teacher');
+  document.getElementById('edit-room-teacher').value=r.teacher;
+  var sl=document.getElementById('edit-room-thresh');sl.value=r.thresh;
+  document.getElementById('edit-room-thresh-val').textContent=r.thresh+' dB';
+  document.getElementById('modal-editroom').classList.add('show');
+}
+function saveEditRoom(){
+  var r=rooms.find(x=>x.id===editingRoomId);if(!r)return;
+  r.name=document.getElementById('edit-room-name').value.trim()||r.name;
+  r.teacher=document.getElementById('edit-room-teacher').value;
+  r.thresh=parseInt(document.getElementById('edit-room-thresh').value);
+  r.status=getStatus(r.db,r.thresh,r.online);
+  closeModal('modal-editroom');
+  renderRooms();renderDash();renderThresholds();
+  toast('Room "'+r.name+'" updated.');
+}
+function deleteRoom(){
+  var r=rooms.find(x=>x.id===editingRoomId);if(!r)return;
+  rooms=rooms.filter(x=>x.id!==editingRoomId);
+  closeModal('modal-editroom');
+  renderRooms();renderDash();renderThresholds();
+  toast('Room "'+r.name+'" deleted.');
+}
+
+function renderRooms(){
+  var tb=document.getElementById('rooms-tbody');tb.innerHTML='';
+  rooms.forEach(r=>{
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td style="font-weight:500">'+r.name+'</td>'
+      +'<td style="color:var(--color-text-secondary)">'+r.teacher+'</td>'
+      +'<td style="text-align:center">'+r.thresh+' dB</td>'
+      +'<td style="text-align:center"><span class="'+dbClass(r.status)+(r.online?'':' ') +'" style="font-weight:500">'+(r.online?r.db+' dB':'Offline')+'</span></td>'
+      +'<td style="text-align:center"><span class="pill '+statusClass(r.status)+'">'+statusLabel(r.status)+'</span></td>'
+      +'<td style="text-align:right"><button class="btn sm" onclick="openEditRoom('+r.id+')">Edit</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+function addUser(){
+  var name=document.getElementById('new-user-name').value.trim();
+  var email=document.getElementById('new-user-email').value.trim();
+  var role=document.getElementById('new-user-role').value;
+  var room=document.getElementById('new-user-room').value;
+  if(!name||!email){toast('Please fill in name and email.');return;}
+  users.push({id:nextUserId++,name:name,email:email,role:role,room:room});
+  closeModal('modal-adduser');
+  document.getElementById('new-user-name').value='';
+  document.getElementById('new-user-email').value='';
+  renderUsers();
+  toast('User "'+name+'" added.');
+}
+function openEditUser(id){
+  var u=users.find(x=>x.id===id);if(!u)return;
+  editingUserId=id;
+  document.getElementById('edit-user-name').value=u.name;
+  document.getElementById('edit-user-email').value=u.email;
+  document.getElementById('edit-user-role').value=u.role;
+  populateRoomSelect('edit-user-room',true);
+  document.getElementById('edit-user-room').value=u.room;
+  document.getElementById('modal-edituser').classList.add('show');
+}
+function saveEditUser(){
+  var u=users.find(x=>x.id===editingUserId);if(!u)return;
+  u.name=document.getElementById('edit-user-name').value.trim()||u.name;
+  u.email=document.getElementById('edit-user-email').value.trim()||u.email;
+  u.role=document.getElementById('edit-user-role').value;
+  u.room=document.getElementById('edit-user-room').value;
+  closeModal('modal-edituser');renderUsers();toast('User updated.');
+}
+function deleteUser(){
+  var u=users.find(x=>x.id===editingUserId);if(!u)return;
+  users=users.filter(x=>x.id!==editingUserId);
+  closeModal('modal-edituser');renderUsers();
+  toast('User "'+u.name+'" removed.');
+}
+function renderUsers(){
+  var tb=document.getElementById('users-tbody');tb.innerHTML='';
+  users.forEach((u,i)=>{
+    var c=avColor(i);
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><div style="display:flex;align-items:center;gap:7px">'
+      +'<div style="width:24px;height:24px;border-radius:50%;background:'+c[0]+';display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:'+c[1]+';flex-shrink:0">'+initials(u.name)+'</div>'
+      +'<span style="font-weight:500">'+u.name+'</span></div></td>'
+      +'<td style="color:var(--color-text-secondary)">'+u.email+'</td>'
+      +'<td style="text-align:center"><span class="pill '+(u.role==='Admin'?'':'p-ok')+(u.role==='Admin'?' " style="background:#EEEDFE;color:#3C3489"':'"')+'>'+u.role+'</span></td>'
+      +'<td style="text-align:center">'+u.room+'</td>'
+      +'<td style="text-align:right"><button class="btn sm" onclick="openEditUser('+u.id+')">Edit</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+var alertFilter='all';
+function filterAlerts(f,btn){
+  alertFilter=f;
+  document.querySelectorAll('.on-filter').forEach(b=>{b.classList.remove('on-filter');b.style.background='';});
+  btn.classList.add('on-filter');btn.style.background='var(--color-background-secondary)';
+  renderAlerts(f);
+}
+function renderAlerts(f){
+  var list=document.getElementById('alerts-list');list.innerHTML='';
+  var shown=alertsList.filter(a=>{
+    if(f==='all')return true;
+    if(f==='resolved')return a.resolved;
+    if(f==='high')return a.sev==='high'&&!a.resolved;
+    if(f==='med')return a.sev==='med'&&!a.resolved;
+    return true;
+  });
+  if(shown.length===0){list.innerHTML='<div style="text-align:center;color:var(--color-text-tertiary);padding:24px;font-size:12px">No alerts in this category.</div>';return;}
+  shown.forEach(a=>{
+    var cls=a.resolved?'al-item res':(a.sev==='high'?'al-item hi':'al-item md');
+    var ic=a.resolved
+      ?'<svg class="al-ic" viewBox="0 0 24 24" fill="#639922"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>'
+      :(a.sev==='high'
+        ?'<svg class="al-ic" viewBox="0 0 24 24" fill="#E24B4A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
+        :'<svg class="al-ic" viewBox="0 0 24 24" fill="#BA7517"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>');
+    var actions=a.resolved?''
+      :'<div style="margin-top:6px;display:flex;gap:6px"><button class="btn sm" onclick="resolveAlert('+a.id+')">Mark resolved</button></div>';
+    var div=document.createElement('div');
+    div.className=cls;
+    div.innerHTML=ic+'<div style="flex:1"><div class="al-t">'+a.title+'</div><div class="al-d">'+a.desc+'</div>'+actions+'</div><div class="al-tm">'+a.time+'</div>';
+    list.appendChild(div);
+  });
+  updateAlertBadge();
+}
+function resolveAlert(id){
+  var a=alertsList.find(x=>x.id===id);if(a)a.resolved=true;
+  renderAlerts(alertFilter);updateAlertBadge();toast('Alert marked as resolved.');
+}
+function clearResolved(){
+  alertsList=alertsList.filter(a=>!a.resolved);
+  renderAlerts(alertFilter);updateAlertBadge();toast('Resolved alerts cleared.');
+}
+function updateAlertBadge(){
+  var open=alertsList.filter(a=>!a.resolved).length;
+  var badge=document.getElementById('alert-badge');
+  badge.textContent=open;badge.style.display=open?'':'none';
+  document.getElementById('alert-count-val').textContent=alertsList.length;
+}
+
+function renderThresholds(){
+  var c=document.getElementById('threshold-controls');c.innerHTML='';
+  rooms.filter(r=>r.online).forEach(r=>{
+    var id='tr-'+r.id;
+    var vid='tv-'+r.id;
+    var div=document.createElement('div');
+    div.className='tr-row';
+    div.innerHTML='<span class="tr-lbl">'+r.name+'</span>'
+      +'<input type="range" min="40" max="100" step="1" value="'+r.thresh+'" id="'+id+'" oninput="document.getElementById(\''+vid+'\').textContent=this.value+\' dB\';updateRoomThresh('+r.id+',this.value)" style="flex:1">'
+      +'<span class="tr-val" id="'+vid+'">'+r.thresh+' dB</span>';
+    c.appendChild(div);
+  });
+}
+function updateRoomThresh(id,val){
+  var r=rooms.find(x=>x.id===id);
+  if(r){r.thresh=parseInt(val);r.status=getStatus(r.db,r.thresh,r.online);}
+}
+function saveThresholds(){
+  rooms.forEach(r=>{
+    var el=document.getElementById('tr-'+r.id);
+    if(el)r.thresh=parseInt(el.value);
+    r.status=getStatus(r.db,r.thresh,r.online);
+  });
+  renderDash();renderRooms();
+  toast('Thresholds saved successfully.');
+}
+function saveSettings(){
+  toast('System settings saved.');
+}
+function filterReport(){
+  toast('Report filtered for selected date range and room.');
+}
+
+function renderDash(){
+  var onlineRooms=rooms.filter(r=>r.online);
+  var avgDb=onlineRooms.length?Math.round(onlineRooms.reduce((s,r)=>s+r.db,0)/onlineRooms.length):0;
+  document.getElementById('avg-db-val').textContent=avgDb+' dB';
+  document.getElementById('active-rooms').textContent=onlineRooms.length+'/'+rooms.length;
+  document.getElementById('quiet-count').textContent=rooms.filter(r=>r.online&&r.status==='ok').length;
+
+  var list=document.getElementById('dash-room-list');list.innerHTML='';
+  rooms.slice(0,5).forEach((r,i)=>{
+    var div=document.createElement('div');
+    div.className='rm-row'+(i===0?' sel':'');
+    div.innerHTML='<div class="dot '+dotClass(r.status)+'"></div>'
+      +'<div><div class="rm-name">'+r.name+'</div><div class="rm-t">'+r.teacher+'</div></div>'
+      +'<div class="rm-db '+dbClass(r.status)+'">'+(r.online?r.db+' dB':'Offline')+'</div>';
+    list.appendChild(div);
+  });
+
+  var al=document.getElementById('dash-alerts');al.innerHTML='';
+  alertsList.slice(0,3).forEach(a=>{
+    var div=document.createElement('div');
+    div.className='al-item'+(a.resolved?' res':(a.sev==='high'?' hi':' md'));
+    var ic=a.sev==='high'
+      ?'<svg class="al-ic" viewBox="0 0 24 24" fill="'+(a.resolved?'#639922':'#E24B4A')+'"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
+      :'<svg class="al-ic" viewBox="0 0 24 24" fill="#BA7517"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>';
+    div.innerHTML=ic+'<div style="flex:1"><div class="al-t">'+a.title+'</div><div class="al-d">'+a.desc+'</div></div><div class="al-tm">'+a.time+'</div>';
+    al.appendChild(div);
+  });
+}
+
+function updateLive(){
+  liveDb+=liveDir*(Math.random()*2.5);
+  if(liveDb>82)liveDir=-1;
+  if(liveDb<38)liveDir=1;
+  liveDb=Math.max(35,Math.min(85,liveDb));
+  var db=Math.round(liveDb);
+  var r=rooms[0];r.db=db;r.status=getStatus(db,r.thresh,r.online);
+
+  document.getElementById('live-db').textContent=db;
+  var pct=(db)/100;
+  var totalLen=229;
+  document.getElementById('arc-fill').setAttribute('stroke-dashoffset',Math.round(totalLen*(1-pct)));
+  var angle=-90+pct*180;
+  document.getElementById('needle').setAttribute('transform','rotate('+Math.round(angle)+',85,90)');
+
+  var np=document.getElementById('noise-status-pill');
+  var lp=document.getElementById('live-pill');
+  var s=r.status;
+  np.className='pill '+statusClass(s);np.textContent=statusLabel(s);
+  lp.className='pill '+statusClass(s);lp.textContent=statusLabel(s);
+  document.getElementById('threshold-pill').textContent='Threshold: '+r.thresh+' dB';
+
+  var sysAlert=rooms.some(x=>x.status==='alert');
+  document.getElementById('sys-live').style.display=sysAlert?'none':'';
+  document.getElementById('sys-alert-badge').style.display=sysAlert?'':'none';
+
+  liveTick++;
+  if(liveTick%4===0){
+    var avgDb=Math.round(rooms.filter(x=>x.online).reduce((s,x)=>s+x.db,0)/rooms.filter(x=>x.online).length);
+    document.getElementById('avg-db-val').textContent=avgDb+' dB';
+    document.getElementById('quiet-count').textContent=rooms.filter(x=>x.online&&x.status==='ok').length;
+  }
+}
+
+function updateClock(){
+  document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+var trendChart,weekChart,alertChart;
+function initCharts(){
+  var hours=['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+  var nd=[45,52,68,74,63,55,70,81,66,48,42,38];
+  trendChart=new Chart(document.getElementById('trendChart'),{
+    type:'line',
+    data:{labels:hours,datasets:[
+      {label:'Noise',data:nd,borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',borderWidth:2,tension:.4,fill:true,pointRadius:2,pointBackgroundColor:'#378ADD'},
+      {label:'Threshold',data:hours.map(()=>70),borderColor:'#E24B4A',borderWidth:1.5,borderDash:[5,3],pointRadius:0,fill:false}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+      y:{min:20,max:100,ticks:{color:'#888780',font:{size:10},callback:v=>v+' dB'},grid:{color:'rgba(0,0,0,0.05)'}},
+      x:{ticks:{color:'#888780',font:{size:9},autoSkip:false,maxRotation:0},grid:{display:false}}
+    }}
+  });
+  weekChart=new Chart(document.getElementById('weekChart'),{
+    type:'bar',
+    data:{labels:['R101','R102','R201','R202','Lab01'],datasets:[{label:'Avg dB',data:[64,72,42,39,67],backgroundColor:['#85B7EB','#E24B4A','#97C459','#97C459','#EF9F27'],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+      y:{min:0,max:100,ticks:{color:'#888780',font:{size:10},callback:v=>v+' dB'},grid:{color:'rgba(0,0,0,0.05)'}},
+      x:{ticks:{color:'#888780',font:{size:10}},grid:{display:false}}
+    }}
+  });
+  alertChart=new Chart(document.getElementById('alertChart'),{
+    type:'bar',
+    data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{label:'Alerts',data:[1,3,5,2,3,0,0],backgroundColor:'#F09595',borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+      y:{min:0,ticks:{color:'#888780',font:{size:10},stepSize:1},grid:{color:'rgba(0,0,0,0.05)'}},
+      x:{ticks:{color:'#888780',font:{size:10}},grid:{display:false}}
+    }}
+  });
+}
+
+renderDash();
+updateAlertBadge();
+initCharts();
+setInterval(updateLive,1500);
+setInterval(updateClock,1000);
+updateClock();
+updateLive();
+</script>
